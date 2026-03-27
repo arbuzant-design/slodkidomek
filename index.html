@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Słodki Domek nad Morzem | Kołobrzeg</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pale-green: #f1f8e9;
+            --accent-green: #a5d6a7;
+            --soft-pink: #fff1f6;
+            --accent-pink: #f06292;
+            --pure-white: #ffffff;
+            --text-dark: #2c3e50;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; color: var(--text-dark); background-color: var(--pure-white); scroll-behavior: smooth; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        .logo { font-size: 1.4rem; font-weight: 700; color: var(--accent-pink); text-decoration: none; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); margin-left: 20px; font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent-pink); }
+
+        /* Hero Section */
+        .hero {
+            height: 85vh;
+            background: linear-gradient(135deg, var(--pale-green) 0%, var(--soft-pink) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+        .hero h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); margin-bottom: 1rem; line-height: 1.1; }
+        .hero p { font-size: 1.2rem; max-width: 700px; margin-bottom: 2rem; opacity: 0.8; }
+        .price-tag { background: var(--pure-white); padding: 10px 20px; border-radius: 50px; font-weight: 600; margin-bottom: 2rem; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+
+        /* General Layout */
+        .container { max-width: 1200px; margin: 0 auto; padding: 80px 20px; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 50px; }
+
+        /* Menu Grid - THE STYLED PART */
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .menu-card { 
+            background: var(--pure-white); 
+            padding: 30px; 
+            border-radius: 25px; 
+            border: 1px solid #f0f0f0;
+            transition: 0.3s;
+        }
+        .menu-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .menu-card h3 { color: var(--accent-pink); margin-bottom: 20px; font-size: 1.8rem; border-bottom: 2px solid var(--soft-pink); padding-bottom: 10px;}
+        .menu-item { display: flex; justify-content: space-between; margin-bottom: 15px; font-weight: 500; }
+        .menu-item span:last-child { color: var(--accent-green); font-weight: 700; }
+
+        /* Features/Offer Section */
+        .features { background-color: var(--pale-green); border-radius: 40px; padding: 60px 40px; margin-top: 40px; }
+        .feature-tags { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 30px; }
+        .tag { background: white; padding: 8px 18px; border-radius: 50px; font-size: 0.85rem; font-weight: 600; border: 1px solid #e0eec0; }
+        .tag.highlight { background: var(--accent-pink); color: white; border: none; }
+
+        /* Footer */
+        footer { background: #fdfdfd; padding: 80px 5% 40px; border-top: 1px solid #eee; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+        .footer-info h4 { margin-bottom: 20px; font-size: 1.2rem; }
+        .footer-info p { margin-bottom: 10px; font-size: 0.95rem; opacity: 0.8; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .menu-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">Słodki Domek 🍦</a>
+        <div class="nav-links">
+            <a href="#menu">Menu</a>
+            <a href="#atuty">Atuty</a>
+            <a href="#kontakt">Lokalizacja</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Słodki Domek <br><span style="color: var(--accent-pink); font-style: italic;">nad Morzem</span></h1>
+        <p>Kawiarnia w Kołobrzegu: Gofry, lody, desery i najlepsza kawa w mieście.</p>
+        <div class="price-tag">Ceny: 20 zł – 40 zł za osobę</div>
+        <a href="#menu" style="background: var(--accent-pink); color: white; padding: 18px 40px; border-radius: 50px; text-decoration: none; font-weight: 700;">Zobacz pełne Menu</a>
+    </header>
+
+    <div class="container" id="menu">
+        <h2 class="section-title">Nasza Karta</h2>
+        <div class="menu-grid">
+            <div class="menu-card" style="background-color: var(--soft-pink);">
+                <h3>Słodkości</h3>
+                <div class="menu-item"><span>Gofry z dodatkami</span> <span>18 - 32 zł</span></div>
+                <div class="menu-item"><span>Lody Rzemieślnicze</span> <span>od 7 zł</span></div>
+                <div class="menu-item"><span>Bubble Waffle</span> <span>22 - 35 zł</span></div>
+                <div class="menu-item"><span>Naleśniki (różne)</span> <span>20 - 30 zł</span></div>
+                <div class="menu-item"><span>Domowe Desery</span> <span>od 15 zł</span></div>
+            </div>
+
+            <div class="menu-card" style="background-color: var(--pale-green);">
+                <h3>Napoje</h3>
+                <div class="menu-item"><span>Dobra Kawa (Latte/Capp)</span> <span>14 - 19 zł</span></div>
+                <div class="menu-item"><span>Duży wybór herbat</span> <span>12 zł</span></div>
+                <div class="menu-item"><span>Koktajle owocowe</span> <span>18 zł</span></div>
+                <div class="menu-item"><span>Piwo rzemieślnicze</span> <span>od 14 zł</span></div>
+                <div class="menu-item"><span>Wino</span> <span>od 15 zł</span></div>
+            </div>
+
+            <div class="menu-card">
+                <h3>Posiłki</h3>
+                <div class="menu-item"><span>Śniadania</span> <span>25 - 38 zł</span></div>
+                <div class="menu-item"><span>Późne śniadanie</span> <span>od 25 zł</span></div>
+                <div class="menu-item"><span>Dania gotowe (Eko)</span> <span>od 28 zł</span></div>
+                <div class="menu-item"><span>Szybka przekąska</span> <span>15 zł</span></div>
+                <div class="menu-item"><span>Małe porcje (dzieci)</span> <span>od 12 zł</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="atuty">
+        <div class="features">
+            <h2 style="text-align: center; margin-bottom: 20px;">Co nas wyróżnia?</h2>
+            <p style="text-align: center; max-width: 600px; margin: 0 auto 30px; opacity: 0.7;">Jesteśmy miejscem kameralnym, modnym i otwartym dla każdego. Idealne na randkę, pracę z laptopem czy rodzinny spacer.</p>
+            <div class="feature-tags">
+                <span class="tag highlight">Dania z produktów ekologicznych</span>
+                <span class="tag">Ogródek letni</span>
+                <span class="tag highlight">Przyjazne LGBTQ+</span>
+                <span class="tag">Dobre miejsce do pracy</span>
+                <span class="tag">Można przyjechać z psem</span>
+                <span class="tag">Dania wegańskie i wegetariańskie</span>
+                <span class="tag">Krzesełka dla dzieci</span>
+                <span class="tag">Płatności mobilne NFC</span>
+            </div>
+        </div>
+    </div>
+
+    <footer id="kontakt">
+        <div class="footer-grid">
+            <div class="footer-info">
+                <h4>Słodki Domek nad Morzem</h4>
+                <p>📍 Jedności Narodowej 49, 78-100 Kołobrzeg</p>
+                <p>📞 517 225 797</p>
+                <p>🕒 Otwarte od 10:30</p>
+            </div>
+            <div class="footer-info">
+                <h4>Udogodnienia</h4>
+                <p>• Na miejscu / Na wynos</p>
+                <p>• Ogródek letni</p>
+                <p>• Toaleta dostępna</p>
+                <p>• Możliwe rezerwacje</p>
+            </div>
+            <div class="footer-info" style="text-align: right;">
+                <h4 style="color: var(--accent-pink);">Ocena 4.8 / 5</h4>
+                <p>Dołącz do 600 zadowolonych gości!</p>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 50px; font-size: 0.8rem; opacity: 0.5;">
+            &copy; 2024 Słodki Domek nad Morzem. Projekt kawiarni w Kołobrzegu.
+        </div>
+    </footer>
+
+</body>
+</html>
